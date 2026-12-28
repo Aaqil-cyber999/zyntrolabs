@@ -37,8 +37,8 @@ export function StatsAndProcess() {
 
         <div className="mt-16 grid items-center gap-16 lg:grid-cols-12">
           {/* Interactive Circular Orbital Wheel */}
-          <div className="flex items-center justify-center lg:col-span-6">
-            <div className="relative flex h-72 w-72 items-center justify-center sm:h-96 sm:w-96">
+          <div className="flex items-center justify-center overflow-hidden py-6 lg:col-span-6">
+            <div className="relative flex h-64 w-64 items-center justify-center sm:h-96 sm:w-96">
               {/* Rotating outer orbital ring */}
               <div
                 aria-hidden="true"

@@ -21,7 +21,7 @@ export function HeroSection() {
 
           <h1
             id="hero-heading"
-            className="mt-7 font-[family-name:var(--font-display)] text-5xl font-semibold tracking-[-0.03em] text-[#F5F5F5] sm:text-7xl lg:text-8xl lg:leading-[0.98]"
+            className="mt-7 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.03em] text-[#F5F5F5] sm:text-7xl lg:text-8xl lg:leading-[0.98]"
           >
             {siteContent.hero.headlineLine1}
             <br />

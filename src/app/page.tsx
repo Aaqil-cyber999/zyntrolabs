@@ -15,7 +15,7 @@ export default function Home() {
       <div className="relative min-h-screen bg-[#08090B] text-[#F5F5F5]">
         <ScrollSceneWrapper />
         <Navbar />
-        <main id="main-content" className="relative z-10">
+        <main id="main-content" className="relative z-10 overflow-x-hidden">
           <HeroSection />
           <AboutSection />
           <ServicesSection />
