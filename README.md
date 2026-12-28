@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZyntroLabs — Company Website
+
+Award-style 3D marketing website for **ZyntroLabs**, a custom software & SaaS studio in Sri Lanka.
+
+## Tech Stack
+- **Framework:** Next.js 16 (App Router) + TypeScript
+- **Styling:** Tailwind CSS v4 + custom dark engineered design tokens (`#07080B` base, `#6E56FF` accent)
+- **3D:** `three`, `@react-three/fiber`, `@react-three/drei` (client-only dynamic import, `ssr: false`)
+- **Motion & Scroll:** `framer-motion` + `lenis` (respects `prefers-reduced-motion`)
+- **Icons:** `lucide-react`
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customizing Content & Placeholders
+All company details, navigation, services, featured products/case studies, stats, process steps, testimonials, and contact info are centralized in:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/content/site.ts` — search for `TODO:` comments to replace placeholder copy, emails, phone/WhatsApp numbers, and product screenshots.
+- `src/app/api/contact/route.ts` — connect your email provider (e.g., Resend, Postmark, or SMTP) using server-side environment variables.
 
-## Learn More
+## Swapping the 3D Hero Scene
+The 3D scene lives in `src/components/HeroCanvas.tsx` and is lazy-loaded in `src/components/HeroSection.tsx`:
+- Uses a procedural glass/chrome icosahedron core with orbiting rings and `<Environment>` `<Lightformer>` lighting (no heavy HDRI).
+- Automatically falls back to a styled static poster on viewports `< 768px`, low-concurrency devices (`hardwareConcurrency <= 4`), or when WebGL is unavailable.
+- Pauses rendering when off-screen (`IntersectionObserver`) or when `document.hidden` is true.
+- To swap in a `.glb` model, replace `SculpturalCore` in `src/components/HeroCanvas.tsx` with `useGLTF` from `@react-three/drei` (keep `.glb` under 1.5 MB).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Browser Verification Results (Dev Server)
+Verified in Chrome against `http://localhost:3000`:
+- **Desktop (`1440x900`):** No horizontal overflow; hero `<h1>` and interactive 3D canvas render cleanly.
+- **Mobile (`360x800`):** No horizontal overflow; responsive layout and mobile navigation sheet button work cleanly.
+- **Interactive Flows:** Case study modal opens and closes cleanly; contact form client-side validation triggers accessible error alerts on empty submission.
+- **Prerender Fix:** Replaced `new Date().getFullYear()` in `src/components/Footer.tsx` with a static year to eliminate Next.js 16 Cache Components prerender warnings.
