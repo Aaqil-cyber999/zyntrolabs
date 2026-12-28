@@ -11,7 +11,7 @@ import { LenisProvider } from "@/components/LenisProvider";
 export default function Home() {
   return (
     <LenisProvider>
-      <div className="relative min-h-screen bg-[#07080B] text-[#F4F5F8] bg-grid-pattern">
+      <div className="relative min-h-screen bg-[#050507] text-[#F8FAFC]">
         <Navbar />
         <main id="main-content">
           <HeroSection />

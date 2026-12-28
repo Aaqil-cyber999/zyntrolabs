@@ -10,21 +10,20 @@ export function StatsAndProcess() {
 
   return (
     <>
-      {/* Stats Strip */}
       <section
         id="stats"
         aria-label="Company metrics"
-        className="border-y border-white/10 bg-[#0A0C12]/70"
+        className="border-y border-white/10 bg-[#0C0D12]/60"
       >
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
             {siteContent.stats.map((stat, idx) => (
               <MotionSection key={stat.label} delay={idx * 0.05}>
                 <div className="text-center sm:text-left">
-                  <div className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  <div className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
                     {stat.value}
                   </div>
-                  <div className="mt-1.5 text-sm text-[#9CA3AF]">
+                  <div className="mt-1.5 font-mono text-xs uppercase tracking-wider text-[#64748B]">
                     {stat.label}
                   </div>
                 </div>
@@ -34,30 +33,29 @@ export function StatsAndProcess() {
         </div>
       </section>
 
-      {/* Process Timeline */}
       <section
         id="process"
         aria-labelledby="process-heading"
-        className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8"
+        className="mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:px-8"
       >
         <MotionSection>
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A75FF]">
-              {siteContent.process.eyebrow}
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#38BDF8]">
+              03 // {siteContent.process.eyebrow}
             </p>
             <h2
               id="process-heading"
-              className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+              className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl"
             >
               {siteContent.process.title}
             </h2>
-            <p className="mt-4 text-base text-[#9CA3AF]">
+            <p className="mt-5 text-base leading-relaxed text-[#94A3B8]">
               {siteContent.process.subtitle}
             </p>
           </div>
         </MotionSection>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-4">
+        <div className="mt-14 grid gap-4 md:grid-cols-4">
           {siteContent.process.steps.map((item, idx) => {
             const isActive = activeStep === idx;
             return (
@@ -68,24 +66,24 @@ export function StatsAndProcess() {
                   onFocus={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
                   className={cn(
-                    "glass-panel flex h-full w-full flex-col rounded-2xl p-6 text-left transition-all duration-200",
+                    "hairline-card flex h-full w-full flex-col rounded-2xl p-6 text-left transition-all duration-200",
                     isActive
-                      ? "border-[#6E56FF]/60 bg-[#6E56FF]/10 shadow-[0_0_30px_-10px_rgba(110,86,255,0.35)]"
+                      ? "border-[#38BDF8]/50 bg-[#0F172A]/40"
                       : "hover:border-white/20"
                   )}
                 >
                   <span
                     className={cn(
                       "font-mono text-xs font-semibold",
-                      isActive ? "text-[#8A75FF]" : "text-[#6B7280]"
+                      isActive ? "text-[#38BDF8]" : "text-[#64748B]"
                     )}
                   >
                     {item.step}
                   </span>
-                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-lg font-medium text-white">
+                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-lg font-medium text-[#F8FAFC]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
                     {item.description}
                   </p>
                 </button>

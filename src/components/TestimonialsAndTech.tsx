@@ -5,43 +5,42 @@ import { MotionSection } from "./MotionSection";
 export function TestimonialsAndTech() {
   return (
     <>
-      {/* Testimonials */}
       <section
         aria-labelledby="testimonials-heading"
-        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
+        className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8"
       >
         <MotionSection>
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A75FF]">
-              {siteContent.testimonials.eyebrow}
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#38BDF8]">
+              04 // {siteContent.testimonials.eyebrow}
             </p>
             <h2
               id="testimonials-heading"
-              className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+              className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl"
             >
               {siteContent.testimonials.title}
             </h2>
           </div>
         </MotionSection>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {siteContent.testimonials.items.map((item, idx) => (
             <MotionSection key={item.author} delay={idx * 0.06}>
-              <figure className="glass-panel flex h-full flex-col justify-between rounded-2xl p-6">
+              <figure className="hairline-card flex h-full flex-col justify-between rounded-2xl p-7">
                 <div>
                   <Quote
-                    className="h-5 w-5 text-[#8A75FF]/70"
+                    className="h-5 w-5 text-[#38BDF8]/70"
                     aria-hidden="true"
                   />
-                  <blockquote className="mt-4 text-sm leading-relaxed text-[#D1D5DB]">
+                  <blockquote className="mt-5 text-sm leading-relaxed text-[#E2E8F0]">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
                 </div>
                 <figcaption className="mt-6 border-t border-white/10 pt-4">
-                  <div className="text-sm font-medium text-white">
+                  <div className="text-sm font-medium text-[#F8FAFC]">
                     {item.author}
                   </div>
-                  <div className="text-xs text-[#9CA3AF]">{item.role}</div>
+                  <div className="text-xs text-[#64748B]">{item.role}</div>
                 </figcaption>
               </figure>
             </MotionSection>
@@ -49,20 +48,19 @@ export function TestimonialsAndTech() {
         </div>
       </section>
 
-      {/* Tech Stack Row */}
       <section
         aria-label="Technology stack"
-        className="border-y border-white/10 bg-[#0A0C12]/50 py-12"
+        className="border-y border-white/10 bg-[#0C0D12]/50 py-12"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center font-mono text-xs uppercase tracking-[0.2em] text-[#6B7280]">
+          <p className="text-center font-mono text-xs uppercase tracking-[0.22em] text-[#64748B]">
             Core Engineering Stack
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             {siteContent.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-mono text-xs text-[#D1D5DB] transition-colors hover:border-[#6E56FF]/40 hover:text-white"
+                className="rounded-full border border-white/10 bg-white/[0.02] px-4 py-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:border-[#38BDF8]/40 hover:text-white"
               >
                 {tech}
               </span>

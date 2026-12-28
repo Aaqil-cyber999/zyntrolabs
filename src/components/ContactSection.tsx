@@ -39,9 +39,7 @@ export function ContactSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, phone, projectType, message }),
       });
-      if (!res.ok) {
-        throw new Error("Request failed");
-      }
+      if (!res.ok) throw new Error("Request failed");
       setStatus("success");
       setName("");
       setEmail("");
@@ -57,55 +55,55 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:px-8"
     >
       <div className="grid gap-12 lg:grid-cols-5">
         <MotionSection className="lg:col-span-2">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A75FF]">
-            {siteContent.contact.eyebrow}
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#38BDF8]">
+            05 // {siteContent.contact.eyebrow}
           </p>
           <h2
             id="contact-heading"
-            className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+            className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl"
           >
             {siteContent.contact.title}
           </h2>
-          <p className="mt-4 text-base text-[#9CA3AF]">
+          <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">
             {siteContent.contact.subtitle}
           </p>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 space-y-3.5">
             <a
               href={siteContent.company.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white transition-colors hover:border-[#6E56FF]/50 hover:bg-[#6E56FF]/10"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-[#F8FAFC] transition-colors hover:border-[#38BDF8]/50 hover:bg-[#38BDF8]/10"
             >
-              <MessageCircle className="h-5 w-5 text-[#8A75FF]" aria-hidden="true" />
+              <MessageCircle className="h-5 w-5 text-[#38BDF8]" aria-hidden="true" />
               <div>
                 <div className="font-medium">Chat on WhatsApp</div>
-                <div className="text-xs text-[#9CA3AF]">Fastest response for Sri Lanka</div>
+                <div className="text-xs text-[#64748B]">Fastest response for Sri Lanka</div>
               </div>
             </a>
 
             <a
               href={`tel:${siteContent.company.phone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-[#D1D5DB] transition-colors hover:border-white/20 hover:text-white"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-[#94A3B8] transition-colors hover:border-white/20 hover:text-white"
             >
-              <Phone className="h-4 w-4 text-[#8A75FF]" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
               <span>{siteContent.company.phone}</span>
             </a>
 
             <a
               href={`mailto:${siteContent.company.email}`}
-              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-[#D1D5DB] transition-colors hover:border-white/20 hover:text-white"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-[#94A3B8] transition-colors hover:border-white/20 hover:text-white"
             >
-              <Mail className="h-4 w-4 text-[#8A75FF]" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
               <span>{siteContent.company.email}</span>
             </a>
 
-            <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-[#9CA3AF]">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8A75FF]" aria-hidden="true" />
+            <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-[#64748B]">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
               <span>{siteContent.company.address}</span>
             </div>
           </div>
@@ -115,13 +113,13 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="glass-panel rounded-2xl p-6 sm:p-8"
+            className="hairline-card rounded-2xl p-6 sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#9CA3AF]"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#94A3B8]"
                 >
                   Name *
                 </label>
@@ -133,14 +131,14 @@ export function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#07080B]/80 px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#6E56FF] focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 text-sm text-white placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#9CA3AF]"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#94A3B8]"
                 >
                   Email *
                 </label>
@@ -152,14 +150,14 @@ export function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.lk"
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#07080B]/80 px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#6E56FF] focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 text-sm text-white placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-phone"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#9CA3AF]"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#94A3B8]"
                 >
                   Phone / WhatsApp
                 </label>
@@ -170,14 +168,14 @@ export function ContactSection() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+94 77 000 0000"
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#07080B]/80 px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#6E56FF] focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 text-sm text-white placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-type"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#9CA3AF]"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#94A3B8]"
                 >
                   Project Type
                 </label>
@@ -186,7 +184,7 @@ export function ContactSection() {
                   name="projectType"
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#07080B] px-4 py-3 text-sm text-white focus:border-[#6E56FF] focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 text-sm text-white focus:border-[#38BDF8] focus:outline-none"
                 >
                   {siteContent.contact.projectTypes.map((type) => (
                     <option key={type} value={type}>
@@ -200,7 +198,7 @@ export function ContactSection() {
             <div className="mt-5">
               <label
                 htmlFor="contact-message"
-                className="block text-xs font-medium uppercase tracking-wider text-[#9CA3AF]"
+                className="block font-mono text-xs uppercase tracking-wider text-[#94A3B8]"
               >
                 Project Details *
               </label>
@@ -211,8 +209,8 @@ export function ContactSection() {
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell us about your timeline, goals, and any integrations (e.g. PayHere, SMS, booking)..."
-                className="mt-2 w-full rounded-xl border border-white/10 bg-[#07080B]/80 px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#6E56FF] focus:outline-none"
+                placeholder="Tell us about your timeline, goals, and any integrations..."
+                className="mt-2 w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 text-sm text-white placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
               />
             </div>
 
@@ -242,7 +240,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#6E56FF] px-6 py-3.5 text-sm font-medium text-white shadow-[0_0_28px_rgba(110,86,255,0.35)] transition-all duration-150 hover:bg-[#836EFF] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#050507] transition-all duration-150 hover:bg-[#E2E8F0] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
               >
                 {status === "submitting" ? "Sending..." : "Send Project Brief"}
                 <Send className="h-4 w-4" aria-hidden="true" />

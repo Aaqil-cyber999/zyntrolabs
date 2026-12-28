@@ -10,102 +10,82 @@ interface SceneProps {
   onInteract: () => void;
 }
 
-function SculpturalCore({ reducedMotion }: { reducedMotion: boolean }) {
+function MetallicSculpture({ reducedMotion }: { reducedMotion: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
   const { pointer, camera } = useThree();
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (reducedMotion) return;
 
     const dt = Math.min(delta, 0.05);
     if (groupRef.current) {
-      groupRef.current.rotation.y += dt * 0.22;
+      groupRef.current.rotation.y += dt * 0.18;
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        pointer.y * 0.25,
-        0.05
+        pointer.y * 0.22,
+        0.045
       );
       groupRef.current.rotation.z = THREE.MathUtils.lerp(
         groupRef.current.rotation.z,
-        -pointer.x * 0.18,
-        0.05
+        -pointer.x * 0.16,
+        0.045
       );
     }
 
     if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += dt * 0.35;
-      ring1Ref.current.rotation.x += dt * 0.15;
+      ring1Ref.current.rotation.z += dt * 0.24;
     }
 
     if (ring2Ref.current) {
-      ring2Ref.current.rotation.y -= dt * 0.28;
-      ring2Ref.current.rotation.z -= dt * 0.12;
+      ring2Ref.current.rotation.y -= dt * 0.18;
     }
 
-    // Subtle scroll-driven camera transition
-    const scrollProgress = Math.min(window.scrollY / 600, 1);
-    const targetZ = 5.2 - scrollProgress * 1.1;
-    const targetY = -scrollProgress * 0.45;
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.06);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.06);
+    const scrollProgress = Math.min(window.scrollY / 650, 1);
+    const targetZ = 5.4 - scrollProgress * 1.15;
+    const targetY = -scrollProgress * 0.4;
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.05);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.05);
   });
 
   return (
     <group ref={groupRef}>
       <Float
-        speed={reducedMotion ? 0 : 1.6}
-        rotationIntensity={reducedMotion ? 0 : 0.3}
-        floatIntensity={reducedMotion ? 0 : 0.45}
+        speed={reducedMotion ? 0 : 1.4}
+        rotationIntensity={reducedMotion ? 0 : 0.22}
+        floatIntensity={reducedMotion ? 0 : 0.35}
       >
-        {/* Inner glowing core */}
+        {/* Precision-machined dark titanium torus knot */}
         <mesh>
-          <icosahedronGeometry args={[0.82, 1]} />
+          <torusKnotGeometry args={[0.92, 0.26, 180, 32]} />
           <meshStandardMaterial
-            color="#6E56FF"
-            emissive="#6E56FF"
-            emissiveIntensity={1.1}
-            roughness={0.2}
-            metalness={0.8}
-            wireframe
+            color="#cbd5e1"
+            metalness={0.96}
+            roughness={0.14}
+            envMapIntensity={1.6}
           />
         </mesh>
 
-        {/* Outer glass/chrome shell */}
-        <mesh>
-          <icosahedronGeometry args={[1.18, 2]} />
-          <meshPhysicalMaterial
-            color="#c7d2fe"
-            metalness={0.15}
-            roughness={0.08}
-            transmission={0.85}
-            thickness={0.6}
-            ior={1.45}
-            clearcoat={1}
-            clearcoatRoughness={0.1}
-          />
-        </mesh>
-
-        {/* Orbiting Ring 1 */}
-        <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.2, 0]}>
-          <torusGeometry args={[1.75, 0.022, 16, 96]} />
+        {/* Subtle electric-blue inner ring */}
+        <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.25, 0]}>
+          <torusGeometry args={[1.85, 0.014, 16, 120]} />
           <meshStandardMaterial
-            color="#8A75FF"
-            emissive="#6E56FF"
-            emissiveIntensity={0.6}
+            color="#38BDF8"
+            emissive="#38BDF8"
+            emissiveIntensity={0.8}
             metalness={0.9}
             roughness={0.2}
           />
         </mesh>
 
-        {/* Orbiting Ring 2 */}
-        <mesh ref={ring2Ref} rotation={[-Math.PI / 4, 0.5, 0]}>
-          <torusGeometry args={[2.1, 0.015, 16, 96]} />
+        {/* Outer brushed silver orbital ring */}
+        <mesh ref={ring2Ref} rotation={[-Math.PI / 4, 0.45, 0]}>
+          <torusGeometry args={[2.22, 0.012, 16, 120]} />
           <meshStandardMaterial
-            color="#e2e8f0"
+            color="#94a3b8"
             metalness={0.95}
-            roughness={0.15}
+            roughness={0.18}
           />
         </mesh>
       </Float>
@@ -116,26 +96,33 @@ function SculpturalCore({ reducedMotion }: { reducedMotion: boolean }) {
 function Scene({ reducedMotion, onInteract }: SceneProps) {
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[5, 5, 5]} intensity={1.2} color="#ffffff" />
-      <pointLight position={[-4, -3, 3]} intensity={1.8} color="#6E56FF" />
+      <ambientLight intensity={0.25} />
+      <directionalLight position={[6, 6, 5]} intensity={1.4} color="#f8fafc" />
+      <pointLight position={[-5, -3, 3]} intensity={1.6} color="#38BDF8" />
 
-      <SculpturalCore reducedMotion={reducedMotion} />
+      <MetallicSculpture reducedMotion={reducedMotion} />
 
       <Environment resolution={128}>
         <Lightformer
           form="rect"
-          intensity={2.5}
-          position={[0, 4, 2]}
-          scale={[6, 2, 1]}
-          color="#a5b4fc"
+          intensity={3}
+          position={[0, 5, 2]}
+          scale={[8, 2, 1]}
+          color="#e2e8f0"
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.8}
+          position={[-5, 0, 3]}
+          scale={[3, 6, 1]}
+          color="#38BDF8"
         />
         <Lightformer
           form="circle"
-          intensity={2}
-          position={[-4, -2, 3]}
-          scale={3}
-          color="#6E56FF"
+          intensity={1.5}
+          position={[4, -4, 2]}
+          scale={4}
+          color="#94a3b8"
         />
       </Environment>
 
@@ -152,14 +139,14 @@ function Scene({ reducedMotion, onInteract }: SceneProps) {
 
 function StaticFallback() {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#121426] via-[#090B12] to-[#1A1336]">
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0F1118] via-[#07080C] to-[#0B1120]">
       <div
-        className="absolute h-64 w-64 rounded-full bg-[#6E56FF]/25 blur-[90px]"
+        className="absolute h-64 w-64 rounded-full bg-[#38BDF8]/15 blur-[100px]"
         aria-hidden="true"
       />
-      <div className="relative h-44 w-44 rounded-full border border-[#8A75FF]/35 bg-gradient-to-tr from-[#6E56FF]/20 to-white/5 shadow-[0_0_80px_rgba(110,86,255,0.35)]">
-        <div className="absolute inset-4 rounded-full border border-white/15" />
-        <div className="absolute inset-10 rounded-full border border-[#8A75FF]/40" />
+      <div className="relative h-48 w-48 rounded-full border border-white/15 bg-gradient-to-tr from-[#1E293B]/60 to-white/5 shadow-[0_0_80px_rgba(56,189,248,0.18)]">
+        <div className="absolute inset-5 rounded-full border border-white/10" />
+        <div className="absolute inset-11 rounded-full border border-[#38BDF8]/35" />
       </div>
     </div>
   );
@@ -180,13 +167,11 @@ export default function HeroCanvas() {
     const onMqChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener("change", onMqChange);
 
-    // Mobile & low-end device guard
     const isSmallViewport = window.innerWidth < 768;
     const isLowConcurrency =
       typeof navigator.hardwareConcurrency === "number" &&
       navigator.hardwareConcurrency <= 4;
 
-    // WebGL availability check
     let hasWebGL = false;
     try {
       const canvas = document.createElement("canvas");
@@ -229,13 +214,13 @@ export default function HeroCanvas() {
       ref={containerRef}
       aria-hidden="true"
       onPointerDown={() => setHasInteracted(true)}
-      className="relative h-[340px] w-full sm:h-[420px] lg:h-[500px]"
+      className="relative h-[340px] w-full sm:h-[440px] lg:h-[540px]"
     >
       {canRender3D && !webglFailed ? (
         <>
           <Canvas
             dpr={[1, 2]}
-            camera={{ position: [0, 0, 5.2], fov: 42 }}
+            camera={{ position: [0, 0, 5.4], fov: 40 }}
             frameloop={shouldRenderLoop ? (reducedMotion ? "demand" : "always") : "never"}
             gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
             onCreated={({ gl }) => {
@@ -253,11 +238,11 @@ export default function HeroCanvas() {
           </Canvas>
           {!reducedMotion && (
             <div
-              className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#07080B]/70 px-3.5 py-1 font-mono text-[11px] text-[#9CA3AF] backdrop-blur-md transition-opacity duration-500 ${
+              className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#050507]/80 px-3.5 py-1 font-mono text-[11px] text-[#94A3B8] backdrop-blur-md transition-opacity duration-500 ${
                 hasInteracted ? "opacity-0" : "opacity-100"
               }`}
             >
-              Drag to explore · Move cursor
+              Drag to orbit · Move cursor
             </div>
           )}
         </>

@@ -1,23 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #07080b;
-  --bg-elevated: #0d0f17;
-  --bg-glass: rgba(15, 17, 26, 0.72);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f4f5f8;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --accent: #6e56ff;
-  --accent-hover: #836eff;
-  --accent-glow: rgba(110, 86, 255, 0.28);
+  --bg-obsidian: #050507;
+  --bg-charcoal: #0c0d12;
+  --bg-slate: #12141c;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-silver: rgba(148, 163, 184, 0.22);
+  --text-primary: #f8fafc;
+  --text-silver: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #38bdf8;
+  --accent-electric: #3b82f6;
 }
 
 @theme inline {
-  --color-background: var(--bg-base);
+  --color-background: var(--bg-obsidian);
   --color-foreground: var(--text-primary);
-  --color-accent: var(--accent);
+  --color-accent: var(--accent-blue);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-space-grotesk);
@@ -25,35 +24,35 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-base);
+  background-color: var(--bg-obsidian);
   color: var(--text-primary);
 }
 
 body {
-  background-color: var(--bg-base);
+  background-color: var(--bg-obsidian);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-/* Subtle engineered grid background */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+.hairline-card {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 20, 28, 0.72) 0%,
+    rgba(12, 13, 18, 0.88) 100%
+  );
+  border: 1px solid var(--border-hairline);
 }
 
-.glass-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
+.glass-nav {
+  background: rgba(5, 5, 7, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-/* Accessible focus-visible ring */
 *:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 2px;
 }
 

@@ -53,25 +53,24 @@ export const siteContent = {
     url: "https://zyntrolabs.lk", // TODO: Replace with production domain
   },
   nav: [
-    { label: "Services", href: "#services" },
+    { label: "Capabilities", href: "#services" },
     { label: "Work", href: "#work" },
-    { label: "Products", href: "#work" },
     { label: "Process", href: "#process" },
-    { label: "About", href: "#stats" },
+    { label: "Studio", href: "#stats" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    badge: "Product & Software Studio · Sri Lanka",
-    headlinePrefix: "We engineer",
-    headlineHighlight: "resilient",
-    headlineSuffix: "digital products.",
+    badge: "Software Engineering & Digital Architecture",
+    headlinePrefix: "Precision",
+    headlineHighlight: "engineered",
+    headlineSuffix: "digital systems.",
     subheadline:
-      "Custom software, booking platforms, payment integrations, and SaaS products crafted for ambitious Sri Lankan businesses.",
-    primaryCta: "Start a project",
-    secondaryCta: "See our work",
-    trustRow: "Built in Sri Lanka · 25+ projects · 4+ years", // TODO: Update [N]+ projects · [X] years
+      "ZyntroLabs architects custom software, high-throughput web platforms, and resilient SaaS products for ambitious enterprises.",
+    primaryCta: "Initiate a project",
+    secondaryCta: "Explore selected work",
+    trustRow: "Sri Lanka · 25+ Systems Shipped · 99.9% Uptime",
     canvasDescription:
-      "Interactive 3D geometric core with orbiting rings representing ZyntroLabs engineered software systems.",
+      "Interactive metallic 3D torus-knot sculpture with silver orbital rings representing ZyntroLabs engineered systems.",
   },
   services: {
     eyebrow: "Capabilities",
