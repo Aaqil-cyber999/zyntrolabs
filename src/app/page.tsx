@@ -7,13 +7,15 @@ import { StatsAndProcess } from "@/components/StatsAndProcess";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { LenisProvider } from "@/components/LenisProvider";
+import { ScrollSceneWrapper } from "@/components/ScrollSceneWrapper";
 
 export default function Home() {
   return (
     <LenisProvider>
       <div className="relative min-h-screen bg-[#08090B] text-[#F5F5F5]">
+        <ScrollSceneWrapper />
         <Navbar />
-        <main id="main-content">
+        <main id="main-content" className="relative z-10">
           <HeroSection />
           <AboutSection />
           <ServicesSection />
