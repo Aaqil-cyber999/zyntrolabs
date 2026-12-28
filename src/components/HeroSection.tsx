@@ -34,19 +34,21 @@ export function HeroSection() {
             {siteContent.hero.subheadline}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-5">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F5] px-7 py-3.5 text-sm font-semibold text-[#08090B] transition-all duration-150 hover:bg-[#8DBBFF] active:scale-[0.97]"
+              className="group inline-flex -skew-x-12 items-center gap-2 bg-[#F5F5F5] px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#08090B] transition-all duration-150 hover:bg-[#8DBBFF] active:scale-[0.97]"
             >
-              {siteContent.hero.primaryCta}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-flex skew-x-12 items-center gap-2">
+                {siteContent.hero.primaryCta}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#101216]/80 px-7 py-3.5 text-sm font-medium text-[#F5F5F5] backdrop-blur-md transition-all duration-150 hover:border-[#8DBBFF]/50 hover:bg-[#15181D] active:scale-[0.97]"
+              className="inline-flex -skew-x-12 items-center gap-2 border border-white/15 bg-[#101216]/80 px-8 py-3.5 text-sm font-medium uppercase tracking-wider text-[#F5F5F5] backdrop-blur-md transition-all duration-150 hover:border-[#8DBBFF]/60 hover:bg-[#15181D] active:scale-[0.97]"
             >
-              {siteContent.hero.secondaryCta}
+              <span className="skew-x-12">{siteContent.hero.secondaryCta}</span>
             </a>
           </div>
         </div>
@@ -56,10 +58,10 @@ export function HeroSection() {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9298A3] transition-colors hover:text-[#F5F5F5] sm:inline-flex"
+        className="absolute right-6 bottom-8 hidden items-center gap-2.5 rounded-full border border-white/10 bg-[#101216]/75 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9298A3] backdrop-blur-md transition-colors hover:border-[#8DBBFF]/40 hover:text-[#F5F5F5] sm:inline-flex"
       >
-        <span>Scroll to fly through</span>
-        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Scroll to enter</span>
+        <ArrowDown className="h-3.5 w-3.5 text-[#8DBBFF]" aria-hidden="true" />
       </a>
     </section>
   );

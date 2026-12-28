@@ -84,10 +84,12 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#F5F5F5] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all duration-150 hover:bg-[#8DBBFF] active:scale-[0.97]"
+            className="inline-flex -skew-x-12 items-center gap-1.5 border border-white/15 bg-[#F5F5F5] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all duration-150 hover:bg-[#8DBBFF] active:scale-[0.97]"
           >
-            {siteContent.hero.secondaryCta}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex skew-x-12 items-center gap-1.5">
+              {siteContent.hero.secondaryCta}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
           </a>
         </div>
 
