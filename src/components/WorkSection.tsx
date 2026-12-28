@@ -1,10 +1,117 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
 import { siteContent, type ProductCaseStudy } from "@/content/site";
 import { MotionSection } from "./MotionSection";
+
+function ProjectCard3D({
+  product,
+  index,
+  onSelect,
+}: {
+  product: ProductCaseStudy;
+  index: number;
+  onSelect: (p: ProductCaseStudy) => void;
+}) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+
+  function handleMouseMove(e: MouseEvent<HTMLElement>) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - y) * 7,
+      ry: (x - 0.5) * 9,
+      gx: x * 100,
+      gy: y * 100,
+    });
+  }
+
+  function handleMouseLeave() {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  }
+
+  const num = String(index + 1).padStart(2, "0");
+
+  return (
+    <article
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className="group relative grid overflow-hidden rounded-3xl border border-white/10 bg-[#101216]/70 backdrop-blur-xl transition-colors duration-300 hover:border-[#8DBBFF]/50 lg:grid-cols-12"
+    >
+      {/* Dynamic cursor spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: `radial-gradient(600px circle at ${tilt.gx}% ${tilt.gy}%, rgba(141,187,255,0.12), transparent 45%)`,
+        }}
+      />
+
+      {/* Preview Image */}
+      <div className="relative h-72 w-full overflow-hidden border-b border-white/10 bg-[#08090B] sm:h-96 lg:col-span-7 lg:h-auto lg:min-h-[380px] lg:border-r lg:border-b-0">
+        <Image
+          src={product.image}
+          alt={product.imageAlt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 58vw"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#08090B]/80 via-transparent to-transparent"
+        />
+        <span className="absolute top-5 left-5 rounded-full border border-white/15 bg-[#08090B]/80 px-3 py-1 font-mono text-xs text-[#8DBBFF] backdrop-blur-md">
+          {num} // {product.category}
+        </span>
+      </div>
+
+      {/* Editorial Details */}
+      <div className="relative z-10 flex flex-col justify-between p-8 sm:p-10 lg:col-span-5">
+        <div>
+          <h3 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl">
+            {product.name}
+          </h3>
+          <p className="mt-4 text-sm leading-relaxed text-[#9298A3] sm:text-base">
+            {product.description}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {product.tech.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-white/10 bg-[#08090B]/80 px-3 py-1 font-mono text-[11px] text-[#9298A3] transition-colors group-hover:border-[#8DBBFF]/30 group-hover:text-[#F5F5F5]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
+          <button
+            type="button"
+            onClick={() => onSelect(product)}
+            className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all duration-150 hover:bg-[#8DBBFF] active:scale-[0.97]"
+          >
+            View Project
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <span className="font-mono text-xs text-[#9298A3] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            Case Study →
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function WorkSection() {
   const [selected, setSelected] = useState<ProductCaseStudy | null>(null);
@@ -29,7 +136,7 @@ export function WorkSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="border-t border-white/10 bg-[#101216]/30 py-28 sm:py-36"
+      className="border-t border-white/10 py-28 sm:py-36"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <MotionSection>
@@ -44,56 +151,14 @@ export function WorkSection() {
           </h2>
         </MotionSection>
 
-        <div className="mt-14 space-y-10">
+        <div className="mt-14 space-y-12">
           {siteContent.products.items.map((product, idx) => (
             <MotionSection key={product.id} delay={idx * 0.06}>
-              <article className="group surface-card grid overflow-hidden rounded-2xl transition-colors duration-200 hover:border-[#8DBBFF]/40 lg:grid-cols-12">
-                <div className="relative h-64 w-full overflow-hidden border-b border-white/10 bg-[#08090B] sm:h-80 lg:col-span-7 lg:h-auto lg:min-h-[320px] lg:border-r lg:border-b-0">
-                  <Image
-                    src={product.image}
-                    alt={product.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-5">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-wider text-[#8DBBFF]">
-                      {product.category}
-                    </span>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F5F5F5] sm:text-3xl">
-                      {product.name}
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-[#9298A3] sm:text-base">
-                      {product.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {product.tech.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-white/10 bg-[#08090B] px-2.5 py-1 font-mono text-[11px] text-[#9298A3]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-8 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => setSelected(product)}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#08090B] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-all duration-150 hover:border-[#8DBBFF] hover:text-[#8DBBFF] active:scale-[0.98]"
-                    >
-                      View Project
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </article>
+              <ProjectCard3D
+                product={product}
+                index={idx}
+                onSelect={setSelected}
+              />
             </MotionSection>
           ))}
         </div>
