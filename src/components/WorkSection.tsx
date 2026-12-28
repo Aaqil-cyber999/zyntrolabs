@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowUpRight, X, Layers } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, X } from "lucide-react";
 import { siteContent, type ProductCaseStudy } from "@/content/site";
 import { MotionSection } from "./MotionSection";
 
@@ -51,20 +52,15 @@ export function WorkSection() {
         {siteContent.products.items.map((product, idx) => (
           <MotionSection key={product.id} delay={idx * 0.08}>
             <article className="group glass-panel flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:border-[#6E56FF]/40">
-              {/* Product UI Mockup Placeholder */}
-              <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#121526] via-[#0B0D14] to-[#16122B] p-5">
-                <div
-                  className="absolute inset-0 opacity-30 bg-grid-pattern"
-                  aria-hidden="true"
+              {/* Product UI Mockup */}
+              <div className="relative h-48 w-full overflow-hidden border-b border-white/10 bg-[#0B0D14]">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <div className="relative z-10 flex flex-col items-center gap-2 text-center">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#8A75FF]">
-                    <Layers className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <span className="font-mono text-[11px] text-[#9CA3AF]">
-                    {product.imagePlaceholderLabel}
-                  </span>
-                </div>
               </div>
 
               <div className="flex flex-1 flex-col p-6">

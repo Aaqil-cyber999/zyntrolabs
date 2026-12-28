@@ -15,8 +15,8 @@ export interface ProductCaseStudy {
   summary: string;
   challenge: string;
   solution: string;
-  /** TODO: Replace with real product screenshot path in /public/images/ */
-  imagePlaceholderLabel: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface StatItem {
@@ -139,7 +139,8 @@ export const siteContent = {
           "Salons relied on manual WhatsApp replies and paper books, leading to double-bookings and high no-show rates.",
         solution:
           "Engineered a mobile-first booking flow under 30 seconds with automated SMS/WhatsApp confirmations and branch analytics.",
-        imagePlaceholderLabel: "TODO: TrimSlot Dashboard & Booking Mockup",
+        image: "/images/trimslot.jpg",
+        imageAlt: "TrimSlot barbershop and salon booking SaaS dashboard mockup",
       },
       {
         id: "routepass",
@@ -157,7 +158,8 @@ export const siteContent = {
           "Overlapping counter and online bookings caused seat conflicts during peak holiday travel.",
         solution:
           "Built an atomic seat-locking engine with Redis and offline-capable QR ticket scanning for conductors.",
-        imagePlaceholderLabel: "TODO: RoutePass Seat Map & Conductor App",
+        image: "/images/routepass.jpg",
+        imageAlt: "RoutePass intercity bus seat reservation and fleet dispatch mockup",
       },
       {
         id: "paybridge",
@@ -175,7 +177,8 @@ export const siteContent = {
           "SMEs spent hours matching bank slips and gateway payouts against customer orders.",
         solution:
           "Automated webhook verification, instant receipt generation, and one-click CSV/Xero exports.",
-        imagePlaceholderLabel: "TODO: PayBridge Reconciliation Console",
+        image: "/images/paybridge.jpg",
+        imageAlt: "PayBridge unified payment and invoice reconciliation console mockup",
       },
     ] as ProductCaseStudy[],
   },
