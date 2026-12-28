@@ -45,9 +45,9 @@ export function Navbar() {
       >
         <a
           href="#"
-          className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-white transition-opacity active:scale-[0.98]"
+          className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[#F5F5F5] transition-opacity active:scale-[0.98]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-[#38BDF8] transition-colors duration-200 group-hover:border-[#38BDF8]/50">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#15181D] text-[#8DBBFF] transition-colors duration-200 group-hover:border-[#8DBBFF]/50">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -63,30 +63,30 @@ export function Navbar() {
               />
             </svg>
           </span>
-          <span className="font-[family-name:var(--font-display)] text-base tracking-tight text-[#F8FAFC]">
+          <span className="font-[family-name:var(--font-display)] text-base tracking-tight">
             {siteContent.company.name}
           </span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
-          {siteContent.nav.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                className="text-sm text-[#94A3B8] transition-colors duration-150 hover:text-white"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="hidden items-center gap-8 md:flex">
+          <ul className="flex items-center gap-7">
+            {siteContent.nav.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className="text-sm text-[#9298A3] transition-colors duration-150 hover:text-[#F5F5F5]"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <div className="hidden items-center md:flex">
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#050507] transition-all duration-150 hover:bg-[#E2E8F0] active:scale-[0.97]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#F5F5F5] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all duration-150 hover:bg-[#8DBBFF] active:scale-[0.97]"
           >
-            {siteContent.hero.primaryCta}
+            {siteContent.hero.secondaryCta}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -97,7 +97,7 @@ export function Navbar() {
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-sheet"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white transition-colors hover:bg-white/10 active:scale-95 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#15181D] text-[#F5F5F5] transition-colors hover:bg-white/10 active:scale-95 md:hidden"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -116,27 +116,27 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <div className="fixed inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col border-l border-white/10 bg-[#0C0D12] p-6 shadow-2xl">
+          <div className="fixed inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col border-l border-white/10 bg-[#101216] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <span className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
+              <span className="font-[family-name:var(--font-display)] text-base font-semibold text-[#F5F5F5]">
                 {siteContent.company.name}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white hover:bg-white/10 active:scale-95"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#F5F5F5] hover:bg-white/10 active:scale-95"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <ul className="mt-8 flex flex-col gap-4">
+            <ul className="mt-8 flex flex-col gap-3">
               {siteContent.nav.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-base font-medium text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-white"
+                    className="block rounded-lg px-3 py-2.5 text-lg font-medium text-[#9298A3] transition-colors hover:bg-white/5 hover:text-[#F5F5F5]"
                   >
                     {item.label}
                   </a>
@@ -147,9 +147,9 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#050507] transition-all hover:bg-[#E2E8F0] active:scale-[0.98]"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F5F5F5] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all hover:bg-[#8DBBFF] active:scale-[0.98]"
               >
-                {siteContent.hero.primaryCta}
+                {siteContent.hero.secondaryCta}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

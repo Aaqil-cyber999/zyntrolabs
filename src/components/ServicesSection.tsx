@@ -1,66 +1,53 @@
-import {
-  Code2,
-  Globe,
-  Smartphone,
-  CalendarCheck,
-  Layers,
-  Cloud,
-} from "lucide-react";
-import { siteContent, type ServiceItem } from "@/content/site";
+import { ArrowUpRight } from "lucide-react";
+import { siteContent } from "@/content/site";
 import { MotionSection } from "./MotionSection";
-
-const iconMap: Record<ServiceItem["icon"], typeof Code2> = {
-  code: Code2,
-  globe: Globe,
-  smartphone: Smartphone,
-  calendar: CalendarCheck,
-  layers: Layers,
-  cloud: Cloud,
-};
 
 export function ServicesSection() {
   return (
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:px-8"
+      className="border-t border-white/10 py-28 sm:py-36"
     >
-      <MotionSection>
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#38BDF8]">
-            01 // {siteContent.services.eyebrow}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <MotionSection>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#8DBBFF]">
+            02 // {siteContent.services.eyebrow}
           </p>
           <h2
             id="services-heading"
-            className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl"
+            className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.03em] text-[#F5F5F5] sm:text-6xl"
           >
-            {siteContent.services.title}
+            {siteContent.services.heading}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#94A3B8]">
-            {siteContent.services.subtitle}
-          </p>
-        </div>
-      </MotionSection>
+        </MotionSection>
 
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {siteContent.services.items.map((service, idx) => {
-          const Icon = iconMap[service.icon];
-          return (
-            <MotionSection key={service.id} delay={idx * 0.05}>
-              <article className="group hairline-card relative h-full rounded-2xl p-7 transition-all duration-200 hover:-translate-y-1 hover:border-[#38BDF8]/40">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#38BDF8] transition-transform duration-200 group-hover:scale-105">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 font-[family-name:var(--font-display)] text-lg font-medium text-[#F8FAFC]">
+        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
+          {siteContent.services.items.map((service, idx) => (
+            <MotionSection key={service.id} delay={idx * 0.04}>
+              <a
+                href="#contact"
+                className="group grid items-center gap-4 py-7 transition-colors duration-200 hover:bg-[#101216]/70 sm:grid-cols-12 sm:px-4"
+              >
+                <span className="font-mono text-sm text-[#8DBBFF] sm:col-span-2">
+                  {service.number}
+                </span>
+                <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[#F5F5F5] transition-transform duration-200 group-hover:translate-x-1 sm:col-span-4">
                   {service.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="text-sm leading-relaxed text-[#9298A3] sm:col-span-5 sm:text-base">
                   {service.description}
                 </p>
-              </article>
+                <div className="hidden justify-end sm:col-span-1 sm:flex">
+                  <ArrowUpRight
+                    className="h-5 w-5 text-[#9298A3] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8DBBFF]"
+                    aria-hidden="true"
+                  />
+                </div>
+              </a>
             </MotionSection>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

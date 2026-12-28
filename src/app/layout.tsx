@@ -91,7 +91,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#050507] text-[#F8FAFC] selection:bg-[#38BDF8]/30 selection:text-white">
+      <body className="min-h-full bg-[#08090B] text-[#F5F5F5] selection:bg-[#8DBBFF]/30 selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
