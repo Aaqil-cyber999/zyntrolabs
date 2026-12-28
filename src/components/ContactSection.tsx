@@ -34,30 +34,19 @@ export function ContactSection() {
     }
 
     setStatus("submitting");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          company,
-          projectType,
-          budget,
-          message,
-        }),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
-      setName("");
-      setEmail("");
-      setCompany("");
-      setBudget("");
-      setMessage("");
-    } catch {
-      setStatus("error");
-      setErrorMsg("Could not send message right now. Please email us directly.");
-    }
+    const subject = encodeURIComponent(
+      `Project Enquiry: ${projectType} — ${name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nCompany: ${company || "N/A"}\nProject Type: ${projectType}\nBudget: ${budget || "N/A"}\n\n${message}`
+    );
+    window.location.href = `mailto:${siteContent.company.email}?subject=${subject}&body=${body}`;
+    setStatus("success");
+    setName("");
+    setEmail("");
+    setCompany("");
+    setBudget("");
+    setMessage("");
   }
 
   return (
