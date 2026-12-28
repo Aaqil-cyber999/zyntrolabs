@@ -5,8 +5,16 @@ import { siteContent } from "@/content/site";
 import { MotionSection } from "./MotionSection";
 import { cn } from "@/lib/utils";
 
+const nodePositions = [
+  "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2",
+  "top-1/2 right-0 translate-x-1/2 -translate-y-1/2",
+  "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2",
+  "top-1/2 left-0 -translate-x-1/2 -translate-y-1/2",
+];
+
 export function StatsAndProcess() {
   const [activeStage, setActiveStage] = useState(0);
+  const current = siteContent.process.stages[activeStage];
 
   return (
     <section
@@ -27,73 +35,98 @@ export function StatsAndProcess() {
           </h2>
         </MotionSection>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
+        <div className="mt-16 grid items-center gap-16 lg:grid-cols-12">
+          {/* Interactive Circular Orbital Wheel */}
+          <div className="flex items-center justify-center lg:col-span-6">
+            <div className="relative flex h-72 w-72 items-center justify-center sm:h-96 sm:w-96">
+              {/* Rotating outer orbital ring */}
+              <div
+                aria-hidden="true"
+                style={{
+                  transform: `rotate(${activeStage * 90}deg)`,
+                  transition: "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+                className="absolute inset-0 rounded-full border border-dashed border-[#8DBBFF]/40"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-6 rounded-full border border-white/10"
+              />
+
+              {/* Center Stage Display */}
+              <div className="relative z-10 flex h-44 w-44 flex-col items-center justify-center rounded-full border border-white/15 bg-[#101216]/90 p-5 text-center backdrop-blur-xl sm:h-56 sm:w-56">
+                <span className="font-mono text-xs text-[#8DBBFF]">
+                  {current.step}
+                </span>
+                <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[#F5F5F5] sm:text-2xl">
+                  {current.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#9298A3]">
+                  {current.description}
+                </p>
+              </div>
+
+              {/* 4 Orbital Stage Nodes */}
+              {siteContent.process.stages.map((stage, idx) => {
+                const isActive = activeStage === idx;
+                return (
+                  <button
+                    key={stage.step}
+                    type="button"
+                    onClick={() => setActiveStage(idx)}
+                    onMouseEnter={() => setActiveStage(idx)}
+                    aria-label={`${stage.step} ${stage.title}`}
+                    className={cn(
+                      "absolute z-20 flex h-12 w-12 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-all duration-200 sm:h-14 sm:w-14",
+                      nodePositions[idx],
+                      isActive
+                        ? "scale-110 border-[#8DBBFF] bg-[#8DBBFF] text-[#08090B] shadow-[0_0_24px_rgba(141,187,255,0.45)]"
+                        : "border-white/15 bg-[#15181D] text-[#9298A3] hover:border-[#8DBBFF]/60 hover:text-[#F5F5F5]"
+                    )}
+                  >
+                    {stage.step}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Stage Selector List */}
+          <div className="space-y-3 lg:col-span-6">
             {siteContent.process.stages.map((stage, idx) => {
               const isActive = activeStage === idx;
               return (
-                <MotionSection key={stage.step} delay={idx * 0.05}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActiveStage(idx)}
-                    onFocus={() => setActiveStage(idx)}
-                    onClick={() => setActiveStage(idx)}
+                <button
+                  key={stage.step}
+                  type="button"
+                  onClick={() => setActiveStage(idx)}
+                  onMouseEnter={() => setActiveStage(idx)}
+                  className={cn(
+                    "flex w-full items-start gap-5 rounded-2xl border p-5 text-left transition-all duration-200",
+                    isActive
+                      ? "border-[#8DBBFF]/60 bg-[#15181D]/90"
+                      : "border-white/10 bg-[#101216]/60 hover:border-white/20"
+                  )}
+                >
+                  <span
                     className={cn(
-                      "flex w-full items-start gap-6 rounded-2xl border p-6 text-left transition-all duration-200",
-                      isActive
-                        ? "border-[#8DBBFF]/60 bg-[#15181D]"
-                        : "border-white/10 bg-[#101216]/60 hover:border-white/20"
+                      "font-mono text-sm font-semibold",
+                      isActive ? "text-[#8DBBFF]" : "text-[#9298A3]"
                     )}
                   >
-                    <span
-                      className={cn(
-                        "font-mono text-sm font-semibold",
-                        isActive ? "text-[#8DBBFF]" : "text-[#9298A3]"
-                      )}
-                    >
-                      {stage.step}
-                    </span>
-                    <div>
-                      <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[#F5F5F5]">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#9298A3]">
-                        {stage.description}
-                      </p>
+                    {stage.step}
+                  </span>
+                  <div>
+                    <div className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#F5F5F5]">
+                      {stage.title}
                     </div>
-                  </button>
-                </MotionSection>
+                    <p className="mt-1 text-sm text-[#9298A3]">
+                      {stage.description}
+                    </p>
+                  </div>
+                </button>
               );
             })}
-          </div>
-
-          {/* Connected Progress Visual */}
-          <div className="hidden lg:col-span-5 lg:flex lg:items-center lg:justify-center">
-            <div className="surface-card relative flex h-80 w-full flex-col justify-between rounded-2xl p-8">
-              <div className="flex items-center justify-between font-mono text-xs text-[#9298A3]">
-                <span>STAGE // {siteContent.process.stages[activeStage].step}</span>
-                <span className="text-[#8DBBFF]">ACTIVE</span>
-              </div>
-              <div className="my-auto">
-                <div className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[#F5F5F5]">
-                  {siteContent.process.stages[activeStage].title}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#9298A3]">
-                  {siteContent.process.stages[activeStage].description}
-                </p>
-              </div>
-              <div className="grid grid-cols-4 gap-2">
-                {siteContent.process.stages.map((s, idx) => (
-                  <div
-                    key={s.step}
-                    className={cn(
-                      "h-1 rounded-full transition-colors duration-300",
-                      idx <= activeStage ? "bg-[#8DBBFF]" : "bg-white/10"
-                    )}
-                  />
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>
